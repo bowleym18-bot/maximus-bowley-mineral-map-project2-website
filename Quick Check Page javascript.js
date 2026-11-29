@@ -1,4 +1,126 @@
-function checkAnswer(answer) {
+let selectedImage = null;
+let selectedInfo = null;
+let score = 0;
+
+const images = document.querySelectorAll(".image");
+const infos = document.querySelectorAll(".info");
+
+function selectItem(item, type) {
+
+    if (item.classList.contains("correct")) return;
+
+    if (type === "image") {
+
+        images.forEach(img => {
+            if (!img.classList.contains("correct")) {
+                img.classList.remove("selected");
+            }
+        });
+
+        selectedImage = item;
+        item.classList.add("selected");
+
+    } else {
+
+        infos.forEach(info => {
+            if (!info.classList.contains("correct")) {
+                info.classList.remove("selected");
+            }
+        });
+
+        selectedInfo = item;
+        item.classList.add("selected");
+    }
+
+    checkMatch();
+}
+
+function checkMatch() {
+
+    if (!selectedImage || !selectedInfo) return;
+
+    const imageID = selectedImage.dataset.id;
+    const infoID = selectedInfo.dataset.id;
+
+    const message = document.getElementById("message");
+
+    if (imageID === infoID) {
+
+        selectedImage.classList.remove("selected");
+        selectedInfo.classList.remove("selected");
+
+        selectedImage.classList.add("correct");
+        selectedInfo.classList.add("correct");
+
+        message.style.color = "green";
+        message.textContent = "✓ Correct! Great job!";
+
+        score++;
+
+        document.getElementById("score").textContent =
+            "Correct Matches: " + score + " / 4";
+
+        selectedImage = null;
+        selectedInfo = null;
+
+        if (score === 4) {
+            message.textContent = "🎉 Congratulations! You matched everything!";
+        }
+
+    } else {
+
+        selectedImage.classList.add("incorrect");
+        selectedInfo.classList.add("incorrect");
+
+        message.style.color = "red";
+        message.textContent = "✗ Incorrect match! Try again.";
+
+        setTimeout(() => {
+
+            if (selectedImage) {
+                selectedImage.classList.remove("incorrect", "selected");
+            }
+
+            if (selectedInfo) {
+                selectedInfo.classList.remove("incorrect", "selected");
+            }
+
+            selectedImage = null;
+            selectedInfo = null;
+
+        }, 1000);
+    }
+}
+
+images.forEach(img => {
+    img.addEventListener("click", () => selectItem(img, "image"));
+});
+
+infos.forEach(info => {
+    info.addEventListener("click", () => selectItem(info, "info"));
+});
+
+function resetGame() {
+
+    score = 0;
+    selectedImage = null;
+    selectedInfo = null;
+
+    document.querySelectorAll(".item").forEach(item => {
+        item.classList.remove(
+            "selected", "correct", "incorrect"
+        );
+    });
+
+    document.getElementById("score").textContent =
+        "Correct Matches: 0 / 4";
+
+    const message = document.getElementById("message");
+    message.style.color = "black";
+    message.textContent = "Choose an image to begin!";
+}
+
+/*function checkAnswer(answer) {
   // Reset all boxes
   document.querySelectorAll(".info-box1")
     .forEach(box => {

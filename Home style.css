@@ -151,11 +151,22 @@ p{
      border: 10px solid black;
 }
 
-#map {
+.flex-container {
+     display: flex;      
+     gap: 20px; 
+     align-items: center;
+     justify-self: center;
+}
+
+.flex-container h4 {
+     justify-self: center;
+}
+
+.map {
      align-items: center;
 }
 
-#map-title {
+.map-title {
      align-items: center;
 }
 
@@ -163,12 +174,6 @@ iframe {
      width: 600;
      height: 400px;
      justify-content: center;
-}
-
-.flex-container {
-     display: flex;      
-     gap: 20px; 
-     align-items: center;
 }
 
 .low-bar {

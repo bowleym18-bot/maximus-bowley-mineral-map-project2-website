@@ -116,7 +116,6 @@ p {
   width: 400px;
   align-self: center;
 }
-
 .info-box2 {
   padding: 15px;
   border: 2px solid #ccc;
@@ -126,7 +125,6 @@ p {
   width: 400px;
   align-self: center;
 }
-
 .info-box3 {
   padding: 15px;
   border: 2px solid #ccc;
@@ -136,7 +134,6 @@ p {
   width: 400px;
   align-self: center;
 }
-
 .info-box4 {
   padding: 15px;
   border: 2px solid #ccc;
@@ -155,7 +152,6 @@ p {
   width: 310px;
   align-self: center;
 }
-
 .image-box2 {
   padding: 15px;
   border: 2px solid #ccc;
@@ -164,7 +160,6 @@ p {
   width: 310px;
   align-self: center;
 }
-
 .image-box3 {
   padding: 15px;
   border: 2px solid #ccc;
@@ -173,7 +168,6 @@ p {
   width: 310px;
   align-self: center;
 }
-
 .image-box4 {
   padding: 15px;
   border: 2px solid #ccc;
@@ -215,33 +209,31 @@ img {
     font-weight: bold;
 }
 
-.answer {
+.answers {
     cursor: pointer;
     border: 3px solid transparent;
     transition: 0.2s;
     min-height: 65px;
-    display: flex;
-    align-items: center;
-    justify-self: center;
+    text-align: center;
 }
 
-.answer:hover {
+.answers:hover {
     border-color: #0690a8;
     transform: translateY(-2px);
 }
 
-.answer.selected {
+.answers.selected {
     border-color: #4285f4;
     background: #e8f0fe;
 }
 
-.answer.correct {
+.answers.correct {
     background: #d4edda;
     border-color: #28a745;
     cursor: default;
 }
 
-.answer.wrong {
+.answers.wrong {
     background: #f8d7da;
     border-color: #dc3545;
 }
@@ -259,19 +251,36 @@ button {
     font-size: 20px;
     cursor: pointer;
 }
+button:hover {
+    background: #4975b4; 
+}
 
-button:hover { background: #4975b4; }
+.answers:hover {
+    border-color: #0690a8;
+    transform: translateY(-2px);
+}
 
-#score {
-    font-size: 20px;
-    font-weight: bold;
-    margin: 15px;
+.button.selected {
+    border-color: #4285f4;
+    background: #e8f0fe;
+}
+
+.button.correct {
+    background: #d4edda;
+    border-color: #28a745;
+    cursor: default;
+}
+
+.button.wrong {
+    background: #f8d7da;
+    border-color: #dc3545;
 }
 
 #message {
     font-size: 20px;
     font-weight: bold;
     min-height: 28px;
+    justify-content: center;
 }
 
 @media(max-width: 650px) {
