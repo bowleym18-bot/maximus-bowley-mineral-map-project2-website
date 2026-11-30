@@ -1,3 +1,32 @@
+
+function restartGame() {
+      location.reload();
+    }
+/*
+function selectButton(type) {
+
+    if ('image1') {
+      imageSelected = !imageSelected;
+    }
+
+    if (type === 'info') {
+      infoSelected = !infoSelected;
+    }
+
+    const imageBtn = document.getElementById('imageBtn');
+    const infoBtn = document.getElementById('infoBtn');
+
+    {
+      if (imageSelected) {
+        imageBtn.classList.add('selected');
+      }
+
+      if (infoSelected) {
+        infoBtn.classList.add('selected');
+      }
+    }
+} 
+
 let selectedImage = null;
 let selectedInfo = null;
 let score = 0;

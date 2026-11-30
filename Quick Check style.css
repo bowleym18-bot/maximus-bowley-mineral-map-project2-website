@@ -70,11 +70,6 @@ h3 {
      text-align: center;
 }
 
-.progress {
-    color: rgb(213, 251, 255);
-    font-size: 15px;
-}
-
 p {
   color: rgb(213, 251, 255);
   font-size: 30px;
@@ -92,12 +87,11 @@ p {
 .left-column {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 55px;
   margin-left: 30px;
   width: 500px;
   text-size-adjust: 40px;
 }
-
 .right-column {
   display: flex;
   flex-direction: column;
@@ -184,20 +178,6 @@ img {
      margin: 20px;
 }
 
-.images, .answers {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin: 25px 0;
-}
-
-.image-card, .answer {
-    background: white;
-    padding: 12px;
-    border-radius: 12px;
-    box-shadow: 0 3px 8px #0002;
-}
-
 .image-card img {
     width: 100%;
     height: 150px;
@@ -216,6 +196,318 @@ img {
     min-height: 65px;
     text-align: center;
 }
+
+.image-card.matched {
+    border: 4px solid #28a745;
+}
+
+button {
+    background: #6f3ca9;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+}
+button:hover {
+    background: #4975b4; 
+}
+.selected {
+    background: #bcb168; 
+}
+.matched {
+    background: #28a745;
+}
+.wrong {
+    background: #dc3545;
+}
+
+#message {
+    font-size: 20px;
+    font-weight: bold;
+    min-height: 28px;
+    justify-content: center;
+}
+
+.low-bar {
+  justify-content: center;
+}
+
+footer {
+     font-size: 20;
+     background-color: #170138;
+     text-align: center;
+     justify-content: center;
+}
+
+/*
+
+  <div class="Image">
+  <div class="right-column"> <h2> Here are the images </h2>
+  <button class="match-btn image"
+            data-id="1" onclick="selectImage(1)">
+      <img src="Gemstone Image 1.jpg" alt="This is a photo of a piece of Bismuth.">
+      <br>Image 1
+    </button>
+
+    <button class="match-btn image"
+            data-id="2" onclick="selectImage(2)">
+      <img src="Gemstone Image 3.jpg" alt="This is an image of benitoite that can be found in California.">
+      <br>Image 2
+    </button>
+
+    <button class="match-btn image"
+            data-id="3" onclick="selectImage(3)">
+      <img src="Metal Image 1.jpg" alt="This is an image of raw gold melted and shaped.">
+      <br>Image 3
+    </button>
+
+    <button class="match-btn image"
+            data-id="4" onclick="selectImage(4)">
+      <img src="Metal Image 4.jpg" alt="This is an image of processed titanium.">
+      <br>Image 4
+    </button>
+
+    <button class="match-btn info"
+            data-id="2" onclick="selectInfo(2)">
+      Information Box 1
+      <br> <p>More of a metal than a crystal since it's a brittle, crystalline, white metal with a slight pink tinge.</p> </br>
+    </button>
+
+    <button class="match-btn info"
+            data-id="4" onclick="selectInfo(4)">
+      Information Box 2
+      <br> <p>Can be mistaken for sapphire, but it is more valuable.</p> </br>
+    </button>
+
+    <button class="match-btn info"
+            data-id="1" onclick="selectInfo(1)">
+      Information Box 3
+      <br> <p>There is an average of 0.2 milligrams in the human body.</p> </br>
+    </button>
+
+    <button class="match-btn info"
+            data-id="3" onclick="selectInfo(3)">
+      Information Box 4
+      <br> <p>The go-to metal for artificial hip joints, dental implants, and bone pins.</p> </br>
+    </button>
+
+<script>
+let selectedImage = null;
+let selectedInfo = null;
+let score = 0;
+let checking = false;
+
+function selectImage(id) {
+
+  if (checking) return;
+
+  const button = document.querySelector(
+    '.image[data-id="' + id + '"]'
+  );
+
+  if (button.classList.contains("correct")) return;
+
+  // Deselect previous image
+  document.querySelectorAll(".image").forEach(btn => {
+    if (!btn.classList.contains("correct")) {
+      btn.classList.remove("selected");
+    }
+  });
+
+  selectedImage = id;
+  button.classList.add("selected");
+
+  checkMatch();
+}
+
+function selectInfo(id) {
+
+  if (checking) return;
+
+  const button = document.querySelector(
+    '.info[data-id="' + id + '"]'
+  );
+
+  if (button.classList.contains("correct")) return;
+
+  // Deselect previous information box
+  document.querySelectorAll(".info").forEach(btn => {
+    if (!btn.classList.contains("correct")) {
+      btn.classList.remove("selected");
+    }
+  });
+
+  selectedInfo = id;
+  button.classList.add("selected");
+
+  checkMatch();
+}
+
+function checkMatch() {
+
+  if (selectedImage === null || selectedInfo === null) {
+    return;
+  }
+
+  const imageButton = document.querySelector(
+    '.image[data-id="' + selectedImage + '"]'
+  );
+
+  const infoButton = document.querySelector(
+    '.info[data-id="' + selectedInfo + '"]'
+  );
+
+  checking = true;
+
+  if (selectedImage === selectedInfo) {
+
+    // Correct matching pair
+    imageButton.classList.remove("selected");
+    infoButton.classList.remove("selected");
+
+    imageButton.classList.add("correct");
+    infoButton.classList.add("correct");
+
+    imageButton.disabled = true;
+    infoButton.disabled = true;
+
+    score++;
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("message").textContent =
+      "✓ Correct Match!";
+
+    document.getElementById("message").style.color = "green";
+
+    selectedImage = null;
+    selectedInfo = null;
+    checking = false;
+
+    if (score === 4) {
+      document.getElementById("message").textContent =
+        "🎉 Congratulations! All 4 pairs matched!";
+    }
+
+  } else {
+
+    // Incorrect matching pair
+    imageButton.classList.add("wrong");
+    infoButton.classList.add("wrong");
+
+    document.getElementById("message").textContent =
+      "✗ Incorrect Match. Try Again!";
+
+    document.getElementById("message").style.color = "red";
+
+    setTimeout(() => {
+
+      imageButton.classList.remove("selected", "wrong");
+      infoButton.classList.remove("selected", "wrong");
+
+      selectedImage = null;
+      selectedInfo = null;
+      checking = false;
+
+    }, 1000);
+  }
+}
+
+function restartGame() {
+
+  selectedImage = null;
+  selectedInfo = null;
+  score = 0;
+  checking = false;
+
+  document.querySelectorAll(".match-btn").forEach(button => {
+
+    button.classList.remove(
+      "selected", "correct", "wrong"
+    );
+
+    button.disabled = false;
+
+  });
+
+  document.getElementById("score").textContent = 0;
+
+  document.getElementById("message").textContent =
+    "Start Matching!";
+
+  document.getElementById("message").style.color = "black";
+}
+</script>
+
+<div class="matching-container">
+  <div class="Image">
+  <div class="right-column"> <h2> Here are the images </h2>
+    <div class="image-box1" data-match="1">
+    <button class="match-btn" id="imageBtn"
+          onclick="selectMatch('image')">
+    <img src="Gemstone Image 1.jpg" alt="This is a photo of a piece of Bismuth.">
+    <br>
+    </button>
+    </div>
+    <div class="image-box1" data-match="1"> <button id="imageBtn" onclick="selectButton('image1')"> <img src="Gemstone Image 1.jpg" alt="This is a photo of a piece of Bismuth."> <br> </button> </div>
+    <div class="image-box2" data-match="2"> <button id="imageBtn" onclick="selectButton('image2')"> <img src="Gemstone Image 3.jpg" alt="This is an image of benitoite that can be found in California."> <br> </button> </div>
+    <div class="image-box3" data-match="3"> <button id="imageBtn" onclick="selectButton('image3')"> <img src="Metal Image 1.jpg" alt="This is an image of raw gold melted and shaped."> <br> </button> </div>
+    <div class="image-box4" data-match="4"> <button id="imageBtn" onclick="selectButton('image4')"> <img src="Metal Image 4.jpg" alt="This is an image of processed titanium."> <br> </button> </div>
+    </div>
+    </div>
+  
+    <div class="Info">
+    <div class="left-column"> <h2> Here are the info </h2>
+    <div class="info-box1" data-match="1">
+      <button class="match-btn" id="infoBtn"
+          onclick="selectMatch('info')"> <p>More of a metal than a crystal since it's a brittle, crystalline, white metal with a slight pink tinge.</p>
+    </button>
+    </div>
+
+    <div class="info-box2" data-match="2"> <button id="infoBtn" onclick="selectButton('info2')"> <p>Can be mistaken for sapphire, but it is more valuable.</p> </button> </div>
+    <div class="info-box1" data-match="1"> <button id="infoBtn" onclick="selectButton('info1')"> <p>More of a metal than a crystal since it's a brittle, crystalline, white metal with a slight pink tinge.</p> </button> </div>
+    <div class="info-box4" data-match="4"> <button id="infoBtn" onclick="selectButton('info4')"> <p>The go-to metal for artificial hip joints, dental implants, and bone pins.</p> </button> </div>
+    <div class="info-box3" data-match="3"> <button id="infoBtn" onclick="selectButton('info3')"> <p>There is an average of 0.2 milligrams in the human body.</p> </button> </div>
+    </div>
+    </div>
+    </div>
+    </div>
+
+<script>
+  let imageSelected = false;
+  let infoSelected = false;
+
+  function selectMatch(type) {
+
+    if (type === "image") {
+      imageSelected = !imageSelected;
+    }
+
+    if (type === "info") {
+      infoSelected = !infoSelected;
+    }
+
+    const imageBtn = document.getElementById("imageBtn");
+    const infoBtn = document.getElementById("infoBtn");
+    const message = document.getElementById("message");
+
+    // Update image selection
+    imageBtn.classList.toggle("selected", imageSelected);
+
+    // Update information selection
+    infoBtn.classList.toggle("selected", infoSelected);
+
+    // Check if both buttons are selected
+    if (imageSelected && infoSelected) {
+      message.innerHTML = "✓ Correct Match!";
+      message.style.color = "green";
+    } else {
+      message.innerHTML = "";
+    }
+  }
+</script>
 
 .answers:hover {
     border-color: #0690a8;
@@ -238,21 +530,11 @@ img {
     border-color: #dc3545;
 }
 
-.image-card.matched {
-    border: 4px solid #28a745;
-}
-
-button {
-    background: #6f3ca9;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 8px;
-    font-size: 20px;
-    cursor: pointer;
-}
-button:hover {
-    background: #4975b4; 
+.image-card, .answer {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px #0002;
 }
 
 .answers:hover {
@@ -276,31 +558,17 @@ button:hover {
     border-color: #dc3545;
 }
 
-#message {
-    font-size: 20px;
-    font-weight: bold;
-    min-height: 28px;
-    justify-content: center;
-}
-
 @media(max-width: 650px) {
     .images, .answers {
         grid-template-columns: repeat(2, 1fr);
     }
 }
-
-.low-bar {
-  justify-content: center;
+.images, .answers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
 }
-
-footer {
-     font-size: 20;
-     background-color: #170138;
-     text-align: center;
-     justify-content: center;
-}
-
-/*
 
 <h2>Match the Image to the Correct Box</h2>
 
