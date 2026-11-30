@@ -243,6 +243,224 @@ footer {
 }
 
 /*
+----
+// VARIABLES
+let selected = null;
+let locked = false;
+let score = 0;
+
+
+// GET ALL BUTTONS
+const items = document.querySelectorAll(".item");
+
+
+// CLICK EVENT FOR ALL 8 BUTTONS
+items.forEach(item => {
+
+    item.addEventListener("click", function() {
+
+        // Prevent clicking while wrong answer is showing
+        if (locked) return;
+
+        // Prevent clicking already matched buttons
+        if (this.classList.contains("correct")) return;
+
+        // First selection
+        if (selected === null) {
+
+            selected = this;
+            selected.classList.add("selected");
+
+            document.getElementById("message").innerText =
+                "Now select the matching pair!";
+
+            return;
+        }
+
+        // Clicking the same button again
+        if (selected === this) {
+            selected.classList.remove("selected");
+            selected = null;
+            return;
+        }
+
+        // Clicking another button of the same type
+        if (selected.classList.contains(
+            this.classList.contains("image") ? "image" : "info"
+        )) {
+
+            selected.classList.remove("selected");
+
+            selected = this;
+            selected.classList.add("selected");
+
+            return;
+        }
+
+        // CHECK MATCH
+        checkMatch(this);
+
+    });
+
+});
+
+
+// MATCHING FUNCTION
+function checkMatch(item) {
+
+    if (
+        selected.dataset.match === item.dataset.match
+    ) {
+
+        // CORRECT MATCH
+        selected.classList.remove("selected");
+
+        selected.classList.add("correct");
+        item.classList.add("correct");
+
+        // Disable correctly matched buttons
+        selected.disabled = true;
+        item.disabled = true;
+
+        score++;
+
+        document.getElementById("score").innerText =
+            "Correct Matches: " + score + " / 4";
+
+        document.getElementById("message").innerText =
+            "✓ CORRECT MATCH! WELL DONE!";
+
+        selected = null;
+
+        // ALL FOUR MATCHED
+        if (score === 4) {
+
+            document.getElementById("message").innerText =
+                "🎉 CONGRATULATIONS! ALL FOUR MATCHED!";
+        }
+
+    }
+
+    else {
+
+        // WRONG MATCH
+        const oldSelected = selected;
+        const oldItem = item;
+
+        oldSelected.classList.add("wrong");
+        oldItem.classList.add("wrong");
+
+        locked = true;
+
+        document.getElementById("message").innerText =
+            "✗ WRONG MATCH! TRY AGAIN!";
+
+        // KEEP WRONG ANSWERS RED FOR 3 SECONDS
+        setTimeout(() => {
+
+            oldSelected.classList.remove(
+                "selected", "wrong"
+            );
+
+            oldItem.classList.remove("wrong");
+
+            selected = null;
+            locked = false;
+
+            document.getElementById("message").innerText =
+                "Try another match!";
+
+        }, 3000);
+
+    }
+----
+
+}
+
+score++;
+
+        document.getElementById("score").innerText =
+            "Score: " + score + " / 4";
+
+        document.getElementById("message").innerText =
+            "✓ CORRECT MATCH!";
+
+        selectedImage = null;
+        selectedBox = null;
+
+        if (score === 4) {
+            document.getElementById("message").innerText =
+                "CONGRATULATIONS! ALL MATCHED!";
+
+let selected = null;
+let score = 0/4;
+let locked = false;
+
+const items =
+  document.querySelectorAll(".item");
+
+items.forEach(item => {
+  item.addEventListener("click", () => {
+
+    if (locked ||
+        item.classList.contains("matched"))
+      return;
+
+    if (selected === item) {
+      item.classList.remove("selected");
+      selected = null;
+      return;
+    }
+    if (!selected) {
+      selected = item;
+      item.classList.add("selected");
+      return;
+    if (selected.dataset.id === item.dataset.id) {
+      selected.classList.remove("selected");
+      selected.classList.add("matched");
+      item.classList.add("matched");
+      selected = null;
+      score++;
+    if (selected.dataset.add)
+
+      document.getElementById("score")
+        .textContent = "Score: " + score + " / 4";
+
+      document.getElementById("message")
+        .textContent = score === 4
+        ? "Congratulations! All matched!"
+        : "Correct match!";
+    } 
+
+    else {
+      selected.classList.add("wrong");
+      item.classList.add("wrong");
+      locked = true;
+
+      setTimeout(() => {
+        selected.classList.remove(
+          "selected", "wrong"
+        );
+        item.classList.remove("wrong");
+        selected = null;
+        locked = false;
+      }, 750);
+    }
+  };
+{
+  items.forEach(item => {
+    item.classList.remove(
+      "selected", "matched", "wrong"
+    );
+  });
+
+  document.getElementById("score")
+    .textContent = "Score: 0 / 4";
+
+  document.getElementById("message")
+    .textContent = "Select matching pairs";
+}
+
  <div class="image-box1" data-match="1">
     <button class="match-btn" id="imageBtn"
           onclick="selectMatch('image')">
