@@ -82,6 +82,7 @@ p {
   max-width: 800px;
   margin: 20px auto;
   justify-content: center;
+  align-self: center;
 }
 
 .left-column {
@@ -242,6 +243,51 @@ footer {
 }
 
 /*
+ <div class="image-box1" data-match="1">
+    <button class="match-btn" id="imageBtn"
+          onclick="selectMatch('image')">
+    <img src="Gemstone Image 1.jpg" alt="This is a photo of a piece of Bismuth.">
+    <br>
+    </button>
+    </div>
+<div class="info-box1" data-match="1">
+      <button class="match-btn" id="infoBtn"
+          onclick="selectMatch('info')"> <p>More of a metal than a crystal since it's a brittle, crystalline, white metal with a slight pink tinge.</p>
+    </button>
+  </div>
+  <script>
+  let imageSelected = false;
+  let infoSelected = false;
+
+  function selectMatch(type) {
+
+    if (type === "image") {
+      imageSelected = !imageSelected;
+    }
+
+    if (type === "info") {
+      infoSelected = !infoSelected;
+    }
+
+    const imageBtn = document.getElementById("imageBtn");
+    const infoBtn = document.getElementById("infoBtn");
+    const message = document.getElementById("message");
+
+    // Update image selection
+    imageBtn.classList.toggle("selected", imageSelected);
+
+    // Update information selection
+    infoBtn.classList.toggle("selected", infoSelected);
+
+    // Check if both buttons are selected
+    if (imageSelected && infoSelected) {
+      message.innerHTML = "✓ Correct Match!";
+      message.style.color = "green";
+    } else {
+      message.innerHTML = "";
+    }
+  }
+  </script>
 
   <div class="Image">
   <div class="right-column"> <h2> Here are the images </h2>

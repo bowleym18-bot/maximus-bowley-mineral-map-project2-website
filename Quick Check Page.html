@@ -35,13 +35,6 @@
 <div class="matching-container">
   <div class="Image">
   <div class="right-column"> <h2> Here are the images </h2>
-    <div class="image-box1" data-match="1">
-    <button class="match-btn" id="imageBtn"
-          onclick="selectMatch('image')">
-    <img src="Gemstone Image 1.jpg" alt="This is a photo of a piece of Bismuth.">
-    <br>
-    </button>
-    </div>
     <div class="image-box1" data-match="1"> <button id="imageBtn" onclick="selectButton('image1')"> <img src="Gemstone Image 1.jpg" alt="This is a photo of a piece of Bismuth."> <br> </button> </div>
     <div class="image-box2" data-match="2"> <button id="imageBtn" onclick="selectButton('image2')"> <img src="Gemstone Image 3.jpg" alt="This is an image of benitoite that can be found in California."> <br> </button> </div>
     <div class="image-box3" data-match="3"> <button id="imageBtn" onclick="selectButton('image3')"> <img src="Metal Image 1.jpg" alt="This is an image of raw gold melted and shaped."> <br> </button> </div>
@@ -51,12 +44,6 @@
   
     <div class="Info">
     <div class="left-column"> <h2> Here are the info </h2>
-    <div class="info-box1" data-match="1">
-      <button class="match-btn" id="infoBtn"
-          onclick="selectMatch('info')"> <p>More of a metal than a crystal since it's a brittle, crystalline, white metal with a slight pink tinge.</p>
-    </button>
-  </div>
-
     <div class="info-box2" data-match="2"> <button id="infoBtn" onclick="selectButton('info2')"> <p>Can be mistaken for sapphire, but it is more valuable.</p> </button> </div>
     <div class="info-box1" data-match="1"> <button id="infoBtn" onclick="selectButton('info1')"> <p>More of a metal than a crystal since it's a brittle, crystalline, white metal with a slight pink tinge.</p> </button> </div>
     <div class="info-box4" data-match="4"> <button id="infoBtn" onclick="selectButton('info4')"> <p>The go-to metal for artificial hip joints, dental implants, and bone pins.</p> </button> </div>
@@ -64,72 +51,36 @@
     </div>
     </div>
     </div>
-    </div>
+</div>
 
-  <script>
-  let imageSelected = false;
-  let infoSelected = false;
-
-  function selectMatch(type) {
-
-    if (type === "image") {
-      imageSelected = !imageSelected;
-    }
-
-    if (type === "info") {
-      infoSelected = !infoSelected;
-    }
-
-    const imageBtn = document.getElementById("imageBtn");
-    const infoBtn = document.getElementById("infoBtn");
-    const message = document.getElementById("message");
-
-    // Update image selection
-    imageBtn.classList.toggle("selected", imageSelected);
-
-    // Update information selection
-    infoBtn.classList.toggle("selected", infoSelected);
-
-    // Check if both buttons are selected
-    if (imageSelected && infoSelected) {
-      message.innerHTML = "✓ Correct Match!";
-      message.style.color = "green";
-    } else {
-      message.innerHTML = "";
-    }
-  }
-  </script>
-
+<div class="matching-container">
   <div class="Image">
     <div class="right-column"> <h2> Here are the images </h2>
-    <div class="image-box1" data-match="1"> <button id="imageBtn" onclick="selectButton('image1')"> <div class="item" data-id="image1"> <img src="Gemstone Image 1.jpg" alt="This is a photo of a piece of Bismuth."> </div> </button> </div>
-    <div class="image-box2" data-match="2"> <button id="imageBtn" onclick="selectButton('image2')"> <div class="item" data-id="image2"> <img src="Gemstone Image 3.jpg" alt="This is an image of benitoite that can be found in California."> </div> </button> </div>
-    <div class="image-box3" data-match="3"> <button id="imageBtn" onclick="selectButton('image3')"> <div class="item" data-id="image3"> <img src="Metal Image 1.jpg" alt="This is an image of raw gold melted and shaped."> </div> </button> </div>
-    <div class="image-box4" data-match="4"> <button id="imageBtn" onclick="selectButton('image4')"> <div class="item" data-id="image4"> <img src="Metal Image 4.jpg" alt="This is an image of processed titanium."> </div> </button> </div>
+      <div class="image-box1" data-match="1"> <button id="imageBtn" onclick="selectButton('image1')"> <div class="item" data-id="image1"> <img src="Gemstone Image 1.jpg" alt="This is a photo of a piece of Bismuth."> <br> </div> </button> </div>
+      <div class="image-box2" data-match="2"> <button id="imageBtn" onclick="selectButton('image2')"> <div class="item" data-id="image2"> <img src="Gemstone Image 3.jpg" alt="This is an image of benitoite that can be found in California."> <br> </div> </button> </div>
+      <div class="image-box3" data-match="3"> <button id="imageBtn" onclick="selectButton('image3')"> <div class="item" data-id="image3"> <img src="Metal Image 1.jpg" alt="This is an image of raw gold melted and shaped."> <br> </div> </button> </div>
+      <div class="image-box4" data-match="4"> <button id="imageBtn" onclick="selectButton('image4')"> <div class="item" data-id="image4"> <img src="Metal Image 4.jpg" alt="This is an image of processed titanium."> <br> </div> </button> </div>
+      </div>
+      </div>
     </div>
-  </div>
-  </div>
-
+    
   <div class="Info">
     <div class="left-column"> <h2> Here are the info </h2>
-    <div class="info-box2" data-match="2"> <button id="infoBtn" onclick="selectButton('info2')"> <div class="item" data-id="info2">
-      <p>Can be mistaken for sapphire, but it is more valuable.</p>
-    </button>
+      <div class="info-box2" data-match="2"> <button id="infoBtn" onclick="selectButton('info2')"> <div class="item" data-id="info2">
+      <p>Can be mistaken for sapphire, but it is more valuable.</p> </button>
+      </div>
+      <div class="info-box1" data-match="1"> <button id="infoBtn" onclick="selectButton('info1')"> <div class="item" data-id="info1">
+      <p>More of a metal than a crystal since it's a brittle, crystalline, white metal with a slight pink tinge.</p> </button>
+      </div>
+      <div class="info-box4" data-match="4"> <button id="infoBtn" onclick="selectButton('info4')"> <div class="item" data-id="info4">
+      <p>The go-to metal for artificial hip joints, dental implants, and bone pins.</p></button>
+      </div>
+      <div class="info-box3" data-match="3"> <button id="infoBtn" onclick="selectButton('info3')"> <div class="item" data-id="info3">
+      <p>There is an average of 0.2 milligrams in the human body.</p> </button>
+      </div>
+      </div>
     </div>
-    <div class="info-box1" data-match="1"> <button id="infoBtn" onclick="selectButton('info1')"> <div class="item" data-id="info1">
-      <p>More of a metal than a crystal since it's a brittle, crystalline, white metal with a slight pink tinge.</p>
-    </button>
-    </div>
-    <div class="info-box4" data-match="4"> <button id="infoBtn" onclick="selectButton('info4')"> <div class="item" data-id="info4">
-      <p>The go-to metal for artificial hip joints, dental implants, and bone pins.</p>
-    </button>
-    </div>
-    <div class="info-box3" data-match="3"> <button id="infoBtn" onclick="selectButton('info3')"> <div class="item" data-id="info3">
-      <p>There is an average of 0.2 milligrams in the human body.</p>
-    </button>
-    </div>
-  </div>
-  </div>
+</div>
 
 <script>
 let selected = null;
