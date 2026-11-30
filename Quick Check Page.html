@@ -55,14 +55,13 @@
 
 <script>
 let selected = null;
-let score = 0/4;
 let locked = false;
 
 const items =
   document.querySelectorAll(".item");
 
 items.forEach(item => {
-  item.addEventListener("click", () => {
+  item.addEventListener("click", (info1) => {
 
     if (locked ||
         item.classList.contains("matched"))
@@ -91,17 +90,11 @@ items.forEach(item => {
 
       document.getElementById("score")
         .textContent = "Score: " + score + " / 4";
-
-      document.getElementById("message")
-        .textContent = score === 4
-        ? "Congratulations! All matched!"
-        : "Correct match!";
     } 
   else {
       selected.classList.add("wrong");
       item.classList.add("wrong");
       locked = true;
-
       setTimeout(() => {
         selected.classList.remove(
           "selected", "wrong"
