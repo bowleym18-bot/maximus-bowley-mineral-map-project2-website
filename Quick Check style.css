@@ -243,6 +243,353 @@ footer {
 }
 
 /*
+
+====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gemstone Matching Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Gemstone and Metal Matching Activity</h1>
+<p>Click one image and its matching information box.</p>
+
+<div class="game-container">
+
+    <!-- IMAGE COLUMN -->
+    <div class="right-column">
+
+        <h2>Here are the images</h2>
+
+        <button class="item image-box1" data-match="1">
+            <img src="Gemstone Image 1.jpg"
+                 alt="A piece of Bismuth">
+            <p>Image 1</p>
+        </button>
+
+        <button class="item image-box2" data-match="2">
+            <img src="Gemstone Image 3.jpg"
+                 alt="Benitoite found in California">
+            <p>Image 2</p>
+        </button>
+
+        <button class="item image-box3" data-match="3">
+            <img src="Metal Image 1.jpg"
+                 alt="Raw gold melted and shaped">
+            <p>Image 3</p>
+        </button>
+
+        <button class="item image-box4" data-match="4">
+            <img src="Metal Image 4.jpg"
+                 alt="Processed titanium">
+            <p>Image 4</p>
+        </button>
+
+    </div>
+
+
+    <!-- INFORMATION COLUMN -->
+    <div class="left-column">
+
+        <h2>Here are the info</h2>
+
+        <button class="item info-box2" data-match="2">
+            <p>Can be mistaken for sapphire,
+            but it is more valuable.</p>
+        </button>
+
+        <button class="item info-box1" data-match="1">
+            <p>More of a metal than a crystal
+            since it's a brittle, crystalline,
+            white metal with a slight pink tinge.</p>
+        </button>
+
+        <button class="item info-box4" data-match="4">
+            <p>The go-to metal for artificial
+            hip joints, dental implants,
+            and bone pins.</p>
+        </button>
+
+        <button class="item info-box3" data-match="3">
+            <p>There is an average of
+            0.2 milligrams in the human body.</p>
+        </button>
+
+    </div>
+
+</div>
+
+<h3 id="score">Correct Matches: 0 / 4</h3>
+
+<h3 id="message">Start Matching!</h3>
+
+<button id="restart" onclick="restartGame()">
+    Restart Game
+</button>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+
+// VARIABLES
+let selected = null;
+let locked = false;
+let score = 0;
+
+// SELECT ALL IMAGE AND INFORMATION BUTTONS
+const items = document.querySelectorAll(".item");
+
+// CLICKING ANY BUTTON
+items.forEach(item => {
+
+    item.addEventListener("click", function() {
+
+        // Stop clicking during wrong-answer delay
+        if (locked) return;
+
+        // Do not click an already matched button
+        if (this.classList.contains("correct")) return;
+
+        // FIRST BUTTON SELECTED
+        if (selected === null) {
+
+            selected = this;
+            selected.classList.add("selected");
+
+            document.getElementById("message").innerText =
+                "Now select its matching pair!";
+
+            return;
+        }
+
+        // CLICK SAME BUTTON AGAIN
+        if (selected === this) {
+
+            selected.classList.remove("selected");
+            selected = null;
+
+            return;
+        }
+
+        // SELECT ANOTHER BUTTON OF THE SAME TYPE
+        if (
+            selected.classList.contains("image") ===
+            this.classList.contains("image")
+        ) {
+
+            selected.classList.remove("selected");
+
+            selected = this;
+            selected.classList.add("selected");
+
+            return;
+        }
+
+        // CHECK THE MATCH
+        checkMatch(this);
+
+    });
+
+});
+
+
+// MATCHING FUNCTION
+function checkMatch(item) {
+
+    if (selected.dataset.match === item.dataset.match) {
+
+        // CORRECT MATCH
+        selected.classList.remove("selected");
+
+        selected.classList.add("correct");
+        item.classList.add("correct");
+
+        // Disable matched buttons
+        selected.disabled = true;
+        item.disabled = true;
+
+        // ADD SCORE
+        score++;
+
+        document.getElementById("score").innerText =
+            "Correct Matches: " + score + " / 4";
+
+        document.getElementById("message").innerText =
+            "✓ CORRECT MATCH! WELL DONE!";
+
+        // CLEAR SELECTION
+        selected = null;
+
+        // ALL FOUR MATCHED
+        if (score === 4) {
+
+            document.getElementById("message").innerText =
+                "🎉 CONGRATULATIONS! ALL FOUR MATCHED!";
+        }
+
+    } else {
+
+        // WRONG MATCH
+        const oldSelected = selected;
+        const oldItem = item;
+
+        oldSelected.classList.add("wrong");
+        oldItem.classList.add("wrong");
+
+        locked = true;
+
+        document.getElementById("message").innerText =
+            "✗ WRONG MATCH! TRY AGAIN!";
+
+        // KEEP BOTH BUTTONS RED FOR 3 SECONDS
+        setTimeout(() => {
+
+            oldSelected.classList.remove(
+                "selected", "wrong"
+            );
+
+            oldItem.classList.remove("wrong");
+
+            selected = null;
+            locked = false;
+
+            document.getElementById("message").innerText =
+                "Try another match!";
+
+        }, 3000);
+
+    }
+
+}
+
+
+// RESTART GAME
+function restartGame() {
+
+    selected = null;
+    locked = false;
+    score = 0;
+
+    items.forEach(item => {
+
+        item.classList.remove(
+            "selected",
+            "correct",
+            "wrong"
+        );
+
+        item.disabled = false;
+
+    });
+
+    document.getElementById("score").innerText =
+        "Correct Matches: 0 / 4";
+
+    document.getElementById("message").innerText =
+        "Start Matching!";
+
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: #17365d;
+}
+
+.game-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 35px;
+    max-width: 1000px;
+    margin: 25px auto;
+}
+
+.right-column,
+.left-column {
+    width: 45%;
+}
+
+.item {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    margin: 10px 0;
+    background: white;
+    border: 3px solid #aaa;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.image img {
+    width: 150px;
+    height: 100px;
+    object-fit: contain;
+}
+
+/* SELECTED BUTTON */
+/*.selected {
+    background: #cce5ff;
+    border-color: blue;
+}
+
+/* CORRECT MATCH */
+/*.correct {
+    background: #c8f7c5;
+    border-color: green;
+    cursor: default;
+}
+
+/* WRONG MATCH */
+/*.wrong {
+    background: #ffcccc;
+    border-color: red;
+}
+
+#message {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+#restart {
+    padding: 12px 25px;
+    background: #17365d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media(max-width: 600px) {
+    .game-container {
+        gap: 10px;
+    }
+
+    .item {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .image img {
+        width: 100px;
+    }
+}
+===
+
+
 ----
 // VARIABLES
 let selected = null;
@@ -303,8 +650,6 @@ items.forEach(item => {
     });
 
 });
-
-
 // MATCHING FUNCTION
 function checkMatch(item) {
 
