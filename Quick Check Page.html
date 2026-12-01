@@ -55,6 +55,7 @@
 
 <script>
 let selected = null;
+let score = 0/4;
 let locked = false;
 
 const items =
@@ -117,18 +118,6 @@ items.forEach(item => {
     }
   });
 });
-{
-  items.forEach(item => {
-    item.classList.remove(
-      "selected", "matched", "wrong"
-    );
-  });
-  document.getElementById("score")
-    .textContent = "Score: 0 / 4";
-
-  document.getElementById("message")
-    .textContent = "Select matching pairs";
-}
 </script>
 
 <div class="answers">
