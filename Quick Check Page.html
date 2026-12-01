@@ -66,6 +66,17 @@ items.forEach(item => {
     if (locked ||
         item.classList.contains("matched"))
       return;
+    selected.classList.add("matched");
+      item.classList.add("matched");
+      locked = true;
+      setTimeout(() => {
+        selected.classList.remove(
+          "selected", "matched"
+        );
+        item.classList.remove("matched");
+        selected = null;
+        locked = false;
+      }, 500000);
 
     if (selected === item) {
       item.classList.remove("selected");
