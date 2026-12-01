@@ -76,6 +76,213 @@ p {
 }
 
 .matching-container {
+  display: flex;
+  grid-template-columns: -1fr 1fr;
+  gap: 20px;
+  max-width: 800px;
+  margin: 20px auto;
+  justify-content: center;
+  align-self: center;
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 55px;
+  margin-left: 30px;
+  width: 500px;
+  text-size-adjust: 40px;
+  
+}
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 55px;
+  margin-right: 50px;
+  width: 500px;
+  text-size-adjust: 40px;
+  justify-content: center;
+  text-align: center;
+}
+
+.info-box1 {
+  padding: 15px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 400px;
+  align-self: center;
+}
+
+.image-box1 {
+  padding: 15px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 310px;
+  align-self: center;
+}
+.image-box2 {
+  padding: 15px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 310px;
+  align-self: center;
+}
+
+img {
+     width: 220px;
+     border-radius: 10px;
+     filter: drop-shadow(30px 30px 30px rgba(97, 97, 108, 0.5));
+     margin: 20px;
+}
+
+.image-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.image-card p {
+    font-weight: bold;
+}
+
+.answers {
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: 0.2s;
+    min-height: 65px;
+    text-align: center;
+}
+
+.image-card.matched {
+    border: 4px solid #28a745;
+}
+
+button {
+    background: #6f3ca9;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+}
+button:hover {
+    background: #4975b4; 
+}
+.selected {
+    background: #bcb168; 
+}
+.matched {
+    background: #28a745;
+}
+.wrong {
+    background: #dc3545;
+}
+
+#message {
+    font-size: 20px;
+    font-weight: bold;
+    min-height: 28px;
+    justify-content: center;
+}
+
+.low-bar {
+  justify-content: center;
+}
+
+footer {
+     font-size: 20;
+     background-color: #170138;
+     text-align: center;
+     justify-content: center;
+}
+
+/*
+
+<script>
+
+let selectedImage = null;
+
+function selectButton(choice, button) {
+
+    const feedback = document.getElementById("feedback");
+
+    // If an image is clicked
+    if (choice === "image1" || choice === "image2") {
+
+        selectedImage = choice;
+
+        document.querySelectorAll(".Image button").forEach(btn => {
+            btn.classList.remove("selected", "correct", "wrong");
+        });
+
+        button.classList.add("selected");
+
+        feedback.innerHTML = "Now match your image with the information!";
+        feedback.style.color = "blue";
+    }
+
+    // If the information box is clicked
+    if (choice === "info1") {
+
+        if (selectedImage === null) {
+            feedback.innerHTML = "Please select an image first!";
+            feedback.style.color = "orange";
+            return;
+        }
+
+        if (selectedImage === "image1") {
+
+            feedback.innerHTML = "✓ CORRECT! Bismuth is a metal!";
+            feedback.style.color = "green";
+
+            document.querySelector(
+                '[data-id="image1"]'
+            ).closest("button").classList.add("correct");
+
+        } else {
+
+            feedback.innerHTML = "✗ INCORRECT! Try again!";
+            feedback.style.color = "red";
+
+            document.querySelector(
+                '[data-id="image2"]'
+            ).closest("button").classList.add("wrong");
+        }
+
+        selectedImage = null;
+    }
+}
+
+</script>
+
+First try 
+<div class="matching-container">
+    <div class="Image">
+    <div class="right-column"> <h2> Here are the images </h2>
+    <div class="image-box1" data-match="1"> <button id="imageBtn" onclick="selectButton('image1')"> <div class="item image" data-id="image1"> <img src="Gemstone Image 1.jpg" alt="This is a photo of a piece of Bismuth."> <br> </button> </div>
+    <div class="image-box2" data-match="2"> <button id="imageBtn" onclick="selectButton('image2')"> <div class="item image" data-id="image2"> <img src="Gemstone Image 3.jpg" alt="This is an image of benitoite that can be found in California."> <br> </button> </div>
+    <div class="image-box3" data-match="3"> <button id="imageBtn" onclick="selectButton('image3')"> <div class="item image" data-id="image3"> <img src="Metal Image 1.jpg" alt="This is an image of raw gold melted and shaped."> <br> </button> </div>
+    <div class="image-box4" data-match="4"> <button id="imageBtn" onclick="selectButton('image4')"> <div class="item image" data-id="image4"> <img src="Metal Image 4.jpg" alt="This is an image of processed titanium."> <br> </button> </div>
+    </div>
+    </div>
+  
+    <div class="Info">
+    <div class="left-column"> <h2> Here are the info </h2>
+    <div class="info-box2" data-match="2"> <button id="infoBtn" onclick="selectButton('info2')" div class="item info" data-id="info2"> <p>Can be mistaken for sapphire, but it is more valuable. </p> </button> </div>
+    <div class="info-box1" data-match="1"> <button id="infoBtn" onclick="selectButton('info1')" div class="item info" data-id="info1"> <p>More of a metal than a crystal since it's a brittle, crystalline, white metal with a slight pink tinge. </p> </button> </div>
+    <div class="info-box4" data-match="4"> <button id="infoBtn" onclick="selectButton('info4')" div class="item info" data-id="info4"> <p>The go-to metal for artificial hip joints, dental implants, and bone pins. </p> </button> </div>
+    <div class="info-box3" data-match="3"> <button id="infoBtn" onclick="selectButton('info3')" div class="item info" data-id="info3"> <p>There is an average of 0.2 milligrams in the human body. </p> </button> </div>
+    </div>
+    </div>
+    </div>
+</div>
+
+.matching-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
@@ -230,18 +437,74 @@ button:hover {
     justify-content: center;
 }
 
-.low-bar {
-  justify-content: center;
-}
+<script>
+let selected = null;
+let score = 0/4;
+let locked = false;
 
-footer {
-     font-size: 20;
-     background-color: #170138;
-     text-align: center;
-     justify-content: center;
-}
+const items =
+  document.querySelectorAll(".item");
 
-/*
+items.forEach(item => {
+  item.addEventListener("click", (info1) => {
+
+    if (locked ||
+        item.classList.contains("matched"))
+      return;
+    selected.classList.add("matched");
+      item.classList.add("matched");
+      locked = true;
+      setTimeout(() => {
+        selected.classList.remove(
+          "selected", "matched"
+        );
+        item.classList.remove("matched");
+        selected = null;
+        locked = false;
+      }, 500000);
+
+    if (selected === item) {
+      item.classList.remove("selected");
+      selected = null;
+      return;
+    }
+
+    if (!selected) {
+      selected = item;
+      item.classList.add("selected");
+      return;
+    }
+
+    if (selected.dataset.id === item.dataset.id) {
+      selected.classList.remove("selected");
+      selected.classList.add("matched");
+      item.classList.add("matched");
+
+      selected = null;
+      score++;
+    if (selected.dataset.add)
+
+      document.getElementById("score")
+        .textContent = "Score: " + score + " / 4";
+    } 
+  else {
+      selected.classList.add("wrong");
+      item.classList.add("wrong");
+      locked = true;
+      setTimeout(() => {
+        selected.classList.remove(
+          "selected", "wrong"
+        );
+        item.classList.remove("wrong");
+        selected = null;
+        locked = false;
+      }, 500000);
+    }
+  });
+});
+</script>
+
+First Try End
 
 ====
 <!DOCTYPE html>
