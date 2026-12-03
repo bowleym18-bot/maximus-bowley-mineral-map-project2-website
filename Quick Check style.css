@@ -77,7 +77,7 @@ p {
 
 .matching-container {
   display: flex;
-  grid-template-columns: -1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 20px;
   max-width: 800px;
   margin: 20px auto;
@@ -90,6 +90,7 @@ p {
   flex-direction: column;
   gap: 55px;
   margin-left: 30px;
+  margin-top: 250px;
   width: 500px;
   text-size-adjust: 40px;
   
@@ -98,7 +99,7 @@ p {
   display: flex;
   flex-direction: column;
   gap: 55px;
-  margin-right: 50px;
+  margin-right: 100px;
   width: 500px;
   text-size-adjust: 40px;
   justify-content: center;
@@ -202,6 +203,252 @@ footer {
 }
 
 /*
+ Working-
+ <style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+  }
+
+  .matching-container {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+  }
+
+  .right-column, .left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .match-btn {
+    border: 3px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 220px;
+    text-align: center;
+  }
+
+  .match-btn:hover:not(:disabled) {
+    border-color: #888;
+  }
+
+  .match-btn img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Visual Feedback States 
+  .selected {
+    border-color: #007bff;
+    background-color: #e7f1ff;
+  }
+
+  .correct {
+    border-color: #28a745 !important;
+    background-color: #d4edda !important;
+    cursor: default;
+  }
+
+  .wrong {
+    border-color: #dc3545 !important;
+    background-color: #f8d7da !important;
+  }
+
+  #feedback {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.1em;
+  }
+</style>
+</head>
+<body>
+
+  <div class="matching-container">
+    <div class="Image">
+      <div class="right-column"> 
+        <div class="image-box1" data-match="1"> 
+          <button class="match-btn" data-id="image1" onclick="selectButton('image1')"> 
+            <div class="item image"> 
+              <img src="Gemstone Image 1.jpg" alt="This is a photo of a piece of Bismuth.">
+            </div> 
+          </button> 
+        </div>
+
+        <div class="image-box2" data-match="2"> 
+          <button class="match-btn" data-id="image2" onclick="selectButton('image2')"> 
+            <div class="item image"> 
+              <img src="Gemstone Image 3.jpg" alt="This is an image of benitoite that can be found in California.">
+            </div> 
+          </button> 
+        </div>
+      </div>
+    </div>
+  
+    <div class="Info">
+      <div class="left-column"> 
+        <div class="info-box1" data-match="1"> 
+          <button class="match-btn" data-id="info1" onclick="selectButton('info1')"> 
+            <div class="item info"> 
+              <p>Which one is more of a metal than a gemstone?</p> 
+            </div>
+          </button> 
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="feedback">Click an image and the matching description!</div>
+
+  <script>
+    let selectedImageBtn = null;
+    let selectedInfoBtn = null;
+
+    function selectButton(id) {
+      const btn = document.querySelector(`button[data-id="${id}"]`);
+      const parentBox = btn.parentElement;
+      const isImage = parentBox.parentElement.classList.contains('right-column');
+      const feedback = document.getElementById('feedback');
+
+      // Clear previous 'wrong' highlights when clicking again
+      document.querySelectorAll('.wrong').forEach(el => el.classList.remove('wrong'));
+
+      if (isImage) {
+        // Deselect previous image if a different one is clicked
+        if (selectedImageBtn) selectedImageBtn.classList.remove('selected');
+        selectedImageBtn = btn;
+        btn.classList.add('selected');
+      } else {
+        // Deselect previous info box if a different one is clicked
+        if (selectedInfoBtn) selectedInfoBtn.classList.remove('selected');
+        selectedInfoBtn = btn;
+        btn.classList.add('selected');
+      }
+
+      // Check for a match once one of each is selected
+      if (selectedImageBtn && selectedInfoBtn) {
+        const imageMatchValue = selectedImageBtn.parentElement.getAttribute('data-match');
+        const infoMatchValue = selectedInfoBtn.parentElement.getAttribute('data-match');
+
+        if (imageMatchValue === infoMatchValue) {
+          // Correct Match (Bismuth is data-match="1")
+          selectedImageBtn.classList.remove('selected');
+          selectedInfoBtn.classList.remove('selected');
+          
+          selectedImageBtn.classList.add('correct');
+          selectedInfoBtn.classList.add('correct');
+          
+          // Disable matched buttons
+          selectedImageBtn.disabled = true;
+          selectedInfoBtn.disabled = true;
+
+          feedback.textContent = "✅ Correct! Bismuth is a metallic element.";
+          feedback.style.color = "#28a745";
+        } else {
+          // Wrong Match (Benitoite is data-match="2")
+          selectedImageBtn.classList.remove('selected');
+          selectedInfoBtn.classList.remove('selected');
+          
+          selectedImageBtn.classList.add('wrong');
+          selectedInfoBtn.classList.add('wrong');
+
+          feedback.textContent = "❌ Incorrect. Try again!";
+          feedback.style.color = "#dc3545";
+        }
+
+        // Reset selections for the next attempt
+        selectedImageBtn = null;
+        selectedInfoBtn = null;
+      }
+    }
+  </script>
+   Working-
+
+else {
+      selected.classList.add("wrong");
+      item.classList.add("wrong");
+      locked = true;
+      setTimeout(() => {
+        selected.classList.remove(
+          "selected", "wrong"
+        );
+        item.classList.remove("wrong");
+        selected = null;
+        locked = false;
+      }, 500000);
+
+<script>
+let selected = null;
+let score = 0/4;
+let locked = false;
+
+const items =
+  document.querySelectorAll(".item");
+
+items.forEach(item => {
+  item.addEventListener("click", (info1) => {
+
+    if (locked ||
+        item.classList.contains("matched"))
+      return;
+    selected.classList.add("matched");
+      item.classList.add("matched");
+      locked = true;
+      setTimeout(() => {
+        selected.classList.remove(
+          "selected", "matched"
+        );
+        item.classList.remove("matched");
+        selected = null;
+        locked = false;
+      }, 500000);
+
+    if (selected === item) {
+      item.classList.remove("selected");
+      selected = null;
+      return;
+    }
+
+    if (!selected) {
+      selected = item;
+      item.classList.add("selected");
+      return;
+    }
+
+    if (selected.dataset.id === item.dataset.id) {
+      selected.classList.remove("selected");
+      selected.classList.add("matched");
+      item.classList.add("matched");
+
+      selected = null;
+      score++;
+    if (selected.dataset.add)
+
+      document.getElementById("score")
+        .textContent = "Score: " + score + " / 4";
+    } 
+  else {
+      selected.classList.add("wrong");
+      item.classList.add("wrong");
+      locked = true;
+      setTimeout(() => {
+        selected.classList.remove(
+          "selected", "wrong"
+        );
+        item.classList.remove("wrong");
+        selected = null;
+        locked = false;
+      }, 500000);
+    }
+  });
+});
+</script>
 
 <script>
 

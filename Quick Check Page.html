@@ -49,52 +49,221 @@
 </div>
 
   <script>
-    let selectedInfo = null;
     let selectedImage = null;
+    let selectedInfo = null;
 
-    function selectButton(buttonId, type, matchValue) {
-      const clickedBtn = document.getElementById(buttonId);
-      const feedback = document.getElementById("feedback");
+    function selectButton(id) {
+      const clickedBtn = document.querySelector(`[data-id="${id}"]`);
+      const feedback = document.getElementById('feedback');
 
-      // Clear previous wrong/correct highlights when starting a new try
-      document.querySelectorAll("button").forEach(btn => {
-        btn.classList.remove("wrong", "correct");
-      });
+      // Reset any previous wrong highlights when starting a new try
+      document.querySelectorAll('button.wrong').forEach(btn => btn.classList.remove('wrong'));
 
-      // Track selection by type (allows clicking either the info or image first)
-      if (type === "info") {
-        if (selectedInfo) selectedInfo.element.classList.remove("selected");
-        selectedInfo = { element: clickedBtn, match: matchValue };
-      } else if (type === "image") {
-        if (selectedImage) selectedImage.element.classList.remove("selected");
-        selectedImage = { element: clickedBtn, match: matchValue };
+      // Track whether the user clicked an image or an info box
+      if (clickedBtn.classList.contains('image')) {
+        if (selectedImage) selectedImage.classList.remove('selected');
+        selectedImage = clickedBtn;
+        selectedImage.classList.add('selected');
+      } else if (clickedBtn.classList.contains('info')) {
+        if (selectedInfo) selectedInfo.classList.remove('selected');
+        selectedInfo = clickedBtn;
+        selectedInfo.classList.add('selected');
       }
 
-      clickedBtn.classList.add("selected");
+      // Check for a match once one of each is selected
+      if (selectedImage && selectedInfo) {
+        const imageMatch = selectedImage.parentElement.getAttribute('data-match');
+        const infoMatch = selectedInfo.parentElement.getAttribute('data-match');
+
+        selectedImage.classList.remove('selected');
+        selectedInfo.classList.remove('selected');
+
+        if (imageMatch === infoMatch) {
+          selectedImage.classList.add('correct');
+          selectedInfo.classList.add('correct');
+          selectedImage.disabled = true;
+          selectedInfo.disabled = true;
+          feedback.textContent = "✅ Correct! Bismuth is a post-transition metal.";
+          feedback.style.color = "#2e7d32";
+        } else {
+          selectedImage.classList.add('wrong');
+          selectedInfo.classList.add('wrong');
+          feedback.textContent = "❌ Wrong match! Try again.";
+          feedback.style.color = "#c62828";
+        }
+
+        // Clear selections for the next attempt
+        selectedImage = null;
+        selectedInfo = null;
+      }
+    }
+  </script>
+
+  <style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+  }
+
+  .matching-container {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+  }
+
+  .right-column, .left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .match-btn {
+    border: 3px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 220px;
+    text-align: center;
+  }
+
+  .match-btn:hover:not(:disabled) {
+    border-color: #888;
+  }
+
+  .match-btn img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Visual Feedback States */
+  .selected {
+    border-color: #007bff;
+    background-color: #e7f1ff;
+  }
+
+  .correct {
+    border-color: #28a745 !important;
+    background-color: #d4edda !important;
+    cursor: default;
+  }
+
+  .wrong {
+    border-color: #dc3545 !important;
+    background-color: #f8d7da !important;
+  }
+
+  #feedback {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.1em;
+  }
+</style>
+</head>
+<body>
+
+  <div class="matching-container">
+    <div class="Image">
+      <div class="right-column"> 
+        <div class="image-box1" data-match="1"> 
+          <button class="match-btn" data-id="image1" onclick="selectButton('image1')"> 
+            <div class="item image"> 
+              <img src="Gemstone Image 1.jpg" alt="This is a photo of a piece of Bismuth.">
+            </div> 
+          </button> 
+        </div>
+
+        <div class="image-box2" data-match="2"> 
+          <button class="match-btn" data-id="image2" onclick="selectButton('image2')"> 
+            <div class="item image"> 
+              <img src="Gemstone Image 3.jpg" alt="This is an image of benitoite that can be found in California.">
+            </div> 
+          </button> 
+        </div>
+      </div>
+    </div>
+  
+    <div class="Info">
+      <div class="left-column"> 
+        <div class="info-box1" data-match="1"> 
+          <button class="match-btn" data-id="info1" onclick="selectButton('info1')"> 
+            <div class="item info"> 
+              <p>Which one is more of a metal than a gemstone?</p> 
+            </div>
+          </button> 
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="feedback">Click an image and the matching description!</div>
+
+  <script>
+    let selectedImageBtn = null;
+    let selectedInfoBtn = null;
+
+    function selectButton(id) {
+      const btn = document.querySelector(`button[data-id="${id}"]`);
+      const parentBox = btn.parentElement;
+      const isImage = parentBox.parentElement.classList.contains('right-column');
+      const feedback = document.getElementById('feedback');
+
+      // Clear previous 'wrong' highlights when clicking again
+      document.querySelectorAll('.wrong').forEach(el => el.classList.remove('wrong'));
+
+      if (isImage) {
+        // Deselect previous image if a different one is clicked
+        if (selectedImageBtn) selectedImageBtn.classList.remove('selected');
+        selectedImageBtn = btn;
+        btn.classList.add('selected');
+      } else {
+        // Deselect previous info box if a different one is clicked
+        if (selectedInfoBtn) selectedInfoBtn.classList.remove('selected');
+        selectedInfoBtn = btn;
+        btn.classList.add('selected');
+      }
 
       // Check for a match once one of each is selected
-      if (selectedInfo && selectedImage) {
-        selectedInfo.element.classList.remove("selected");
-        selectedImage.element.classList.remove("selected");
+      if (selectedImageBtn && selectedInfoBtn) {
+        const imageMatchValue = selectedImageBtn.parentElement.getAttribute('data-match');
+        const infoMatchValue = selectedInfoBtn.parentElement.getAttribute('data-match');
 
-        if (selectedInfo.match === selectedImage.match) {
-          selectedInfo.element.classList.add("correct");
-          selectedImage.element.classList.add("correct");
-          feedback.textContent = "Correct! Bismuth is a metallic element.";
+        if (imageMatchValue === infoMatchValue) {
+          // Correct Match (Bismuth is data-match="1")
+          selectedImageBtn.classList.remove('selected');
+          selectedInfoBtn.classList.remove('selected');
+          
+          selectedImageBtn.classList.add('correct');
+          selectedInfoBtn.classList.add('correct');
+          
+          // Disable matched buttons
+          selectedImageBtn.disabled = true;
+          selectedInfoBtn.disabled = true;
+
+          feedback.textContent = "✅ Correct! Bismuth is a metallic element.";
           feedback.style.color = "#28a745";
         } else {
-          selectedInfo.element.classList.add("wrong");
-          selectedImage.element.classList.add("wrong");
-          feedback.textContent = "Wrong match. Try again!";
+          // Wrong Match (Benitoite is data-match="2")
+          selectedImageBtn.classList.remove('selected');
+          selectedInfoBtn.classList.remove('selected');
+          
+          selectedImageBtn.classList.add('wrong');
+          selectedInfoBtn.classList.add('wrong');
+
+          feedback.textContent = "❌ Incorrect. Try again!";
           feedback.style.color = "#dc3545";
         }
 
         // Reset selections for the next attempt
-        selectedInfo = null;
-        selectedImage = null;
+        selectedImageBtn = null;
+        selectedInfoBtn = null;
       }
     }
   </script>
+
 
 <div class="answers">
     <button onclick="restartGame()">Restart Game</button>
