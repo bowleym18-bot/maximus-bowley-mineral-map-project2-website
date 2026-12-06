@@ -115,13 +115,12 @@ p {
   width: 400px;
   align-self: center;
 }
-
 .image-box1 {
   padding: 15px;
   border: 2px solid #ccc;
   border-radius: 8px;
   cursor: pointer;
-  width: 310px;
+  width: 400px;
   align-self: center;
 }
 .image-box2 {
@@ -129,19 +128,17 @@ p {
   border: 2px solid #ccc;
   border-radius: 8px;
   cursor: pointer;
-  width: 310px;
+  width: 400px;
   align-self: center;
 }
-
 img {
      width: 220px;
      border-radius: 10px;
      filter: drop-shadow(30px 30px 30px rgba(97, 97, 108, 0.5));
      margin: 20px;
 }
-
 .image-card img {
-    width: 100%;
+    width: 1000px;
     height: 150px;
     object-fit: cover;
     border-radius: 8px;
@@ -202,7 +199,97 @@ footer {
      justify-content: center;
 }
 
+.matching-container {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+  }
+
+  .right-column .left-column{
+  display: flex;
+  flex-direction: column;
+  gap: 55px;
+  margin-right: 100px;
+  width: 100px;
+  text-size-adjust: 40px;
+  justify-content: center;
+  text-align: center; 
+  width: 1000px;
+  border-width: 1000px;
+  }
+   
+  .match-btn {
+    border: 3px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #6f3ca9;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 220px;
+    text-align: center;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 20px;
+    border-width: 1000px;
+    width: 400px;
+  }
+
+  .match.btn.selected {
+    background: #bcb168; 
+  }
+  .match-btn:hover {
+    border-color: #888;
+  }
+
+  .match-btn img {
+    width: 300px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-width: 2000px;
+  }
+
+  Visual Feedback States 
+  .selected {
+    background-color: #bcb168;
+  }
+  .correct {
+    background-color: #28a745 !important;
+    cursor: default;
+  }
+  .wrong {
+    background-color: #dc3545 !important;
+  }
+
+  #feedback {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 17px;
+    color: rgb(213, 251, 255);
+    justify-content: center;
+    align-items: center;
+  }
+
 /*
+Old
+<div class="matching-container">
+    <div class="Image">
+    <div class="right-column"> 
+    <div class="image-box1" data-match="1"> <button id="imageBtn" onclick="selectButton('image1')"> <div class="item image" data-id="image1"> <img src="Gemstone Image 1.jpg" alt="This is a photo of a piece of Bismuth."> <br> </button> </div>
+    <div class="image-box2" data-match="2"> <button id="imageBtn" onclick="selectButton('image2')"> <div class="item image" data-id="image2"> <img src="Gemstone Image 3.jpg" alt="This is an image of benitoite that can be found in California."> <br> </button> </div>
+    </div>
+    </div>
+  
+    <div class="Info">
+    <div class="left-column"> 
+    <div class="info-box1" data-match="1"> <button id="infoBtn" onclick="selectButton('info1')" div class="item info" data-id="info1"> <p> Which one is more of metal than a gemstone </p> </button> </div>
+    </div>
+    </div>
+    </div>
+</div>
+Old
  Working-
  <style>
   body {

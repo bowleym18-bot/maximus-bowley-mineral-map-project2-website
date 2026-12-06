@@ -32,174 +32,39 @@
 
 <h2> Which one matches with which? </h2>
 
-<div class="matching-container">
+  <div class="matching-container">
     <div class="Image">
     <div class="right-column"> 
-    <div class="image-box1" data-match="1"> <button id="imageBtn" onclick="selectButton('image1')"> <div class="item image" data-id="image1"> <img src="Gemstone Image 1.jpg" alt="This is a photo of a piece of Bismuth."> <br> </button> </div>
-    <div class="image-box2" data-match="2"> <button id="imageBtn" onclick="selectButton('image2')"> <div class="item image" data-id="image2"> <img src="Gemstone Image 3.jpg" alt="This is an image of benitoite that can be found in California."> <br> </button> </div>
+    <div class="image-box1" data-match="1"> 
+    <button class="match-btn" data-id="image1" onclick="selectButton('image1')"> 
+    <div class="item image"> 
+    <img src="Gemstone Image 1.jpg" alt="This is a photo of a piece of Bismuth.">
+    </div> 
+    </button> 
+    </div>
+
+    <div class="image-box2" data-match="2"> 
+    <button class="match-btn" data-id="image2" onclick="selectButton('image2')"> 
+    <div class="item image"> 
+    <img src="Gemstone Image 3.jpg" alt="This is an image of benitoite that can be found in California.">
+    </div> 
+    </button> 
+    </div>
     </div>
     </div>
   
     <div class="Info">
     <div class="left-column"> 
-    <div class="info-box1" data-match="1"> <button id="infoBtn" onclick="selectButton('info1')" div class="item info" data-id="info1"> <p> Which one is more of metal than a gemstone </p> </button> </div>
+    <div class="info-box1" data-match="1"> 
+    <button class="match-btn" data-id="info1" onclick="selectButton('info1')"> 
+    <div class="item info"> 
+    <p>Which one is more of a metal than a gemstone?</p> 
+    </div>
+    </button> 
     </div>
     </div>
-    </div>
-</div>
-
-  <script>
-    let selectedImage = null;
-    let selectedInfo = null;
-
-    function selectButton(id) {
-      const clickedBtn = document.querySelector(`[data-id="${id}"]`);
-      const feedback = document.getElementById('feedback');
-
-      // Reset any previous wrong highlights when starting a new try
-      document.querySelectorAll('button.wrong').forEach(btn => btn.classList.remove('wrong'));
-
-      // Track whether the user clicked an image or an info box
-      if (clickedBtn.classList.contains('image')) {
-        if (selectedImage) selectedImage.classList.remove('selected');
-        selectedImage = clickedBtn;
-        selectedImage.classList.add('selected');
-      } else if (clickedBtn.classList.contains('info')) {
-        if (selectedInfo) selectedInfo.classList.remove('selected');
-        selectedInfo = clickedBtn;
-        selectedInfo.classList.add('selected');
-      }
-
-      // Check for a match once one of each is selected
-      if (selectedImage && selectedInfo) {
-        const imageMatch = selectedImage.parentElement.getAttribute('data-match');
-        const infoMatch = selectedInfo.parentElement.getAttribute('data-match');
-
-        selectedImage.classList.remove('selected');
-        selectedInfo.classList.remove('selected');
-
-        if (imageMatch === infoMatch) {
-          selectedImage.classList.add('correct');
-          selectedInfo.classList.add('correct');
-          selectedImage.disabled = true;
-          selectedInfo.disabled = true;
-          feedback.textContent = "✅ Correct! Bismuth is a post-transition metal.";
-          feedback.style.color = "#2e7d32";
-        } else {
-          selectedImage.classList.add('wrong');
-          selectedInfo.classList.add('wrong');
-          feedback.textContent = "❌ Wrong match! Try again.";
-          feedback.style.color = "#c62828";
-        }
-
-        // Clear selections for the next attempt
-        selectedImage = null;
-        selectedInfo = null;
-      }
-    }
-  </script>
-
-  <style>
-  body {
-    font-family: Arial, sans-serif;
-    padding: 20px;
-  }
-
-  .matching-container {
-    display: flex;
-    gap: 40px;
-    align-items: flex-start;
-  }
-
-  .right-column, .left-column {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .match-btn {
-    border: 3px solid #ccc;
-    border-radius: 8px;
-    padding: 10px;
-    background-color: #f9f9f9;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    width: 220px;
-    text-align: center;
-  }
-
-  .match-btn:hover:not(:disabled) {
-    border-color: #888;
-  }
-
-  .match-btn img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin: 0 auto;
-  }
-
-  /* Visual Feedback States */
-  .selected {
-    border-color: #007bff;
-    background-color: #e7f1ff;
-  }
-
-  .correct {
-    border-color: #28a745 !important;
-    background-color: #d4edda !important;
-    cursor: default;
-  }
-
-  .wrong {
-    border-color: #dc3545 !important;
-    background-color: #f8d7da !important;
-  }
-
-  #feedback {
-    margin-top: 20px;
-    font-weight: bold;
-    font-size: 1.1em;
-  }
-</style>
-</head>
-<body>
-
-  <div class="matching-container">
-    <div class="Image">
-      <div class="right-column"> 
-        <div class="image-box1" data-match="1"> 
-          <button class="match-btn" data-id="image1" onclick="selectButton('image1')"> 
-            <div class="item image"> 
-              <img src="Gemstone Image 1.jpg" alt="This is a photo of a piece of Bismuth.">
-            </div> 
-          </button> 
-        </div>
-
-        <div class="image-box2" data-match="2"> 
-          <button class="match-btn" data-id="image2" onclick="selectButton('image2')"> 
-            <div class="item image"> 
-              <img src="Gemstone Image 3.jpg" alt="This is an image of benitoite that can be found in California.">
-            </div> 
-          </button> 
-        </div>
-      </div>
-    </div>
-  
-    <div class="Info">
-      <div class="left-column"> 
-        <div class="info-box1" data-match="1"> 
-          <button class="match-btn" data-id="info1" onclick="selectButton('info1')"> 
-            <div class="item info"> 
-              <p>Which one is more of a metal than a gemstone?</p> 
-            </div>
-          </button> 
-        </div>
-      </div>
     </div>
   </div>
-
-  <div id="feedback">Click an image and the matching description!</div>
 
   <script>
     let selectedImageBtn = null;
@@ -243,8 +108,6 @@
           selectedImageBtn.disabled = true;
           selectedInfoBtn.disabled = true;
 
-          feedback.textContent = "✅ Correct! Bismuth is a metallic element.";
-          feedback.style.color = "#28a745";
         } else {
           // Wrong Match (Benitoite is data-match="2")
           selectedImageBtn.classList.remove('selected');
@@ -252,9 +115,6 @@
           
           selectedImageBtn.classList.add('wrong');
           selectedInfoBtn.classList.add('wrong');
-
-          feedback.textContent = "❌ Incorrect. Try again!";
-          feedback.style.color = "#dc3545";
         }
 
         // Reset selections for the next attempt
@@ -263,7 +123,6 @@
       }
     }
   </script>
-
 
 <div class="answers">
     <button onclick="restartGame()">Restart Game</button>

@@ -1,4 +1,63 @@
+    let selectedImageBtn = null;
+    let selectedInfoBtn = null;
 
+    function selectButton(id) {
+      const btn = document.querySelector(`button[data-id="${id}"]`);
+      const parentBox = btn.parentElement;
+      const isImage = parentBox.parentElement.classList.contains('right-column');
+      const feedback = document.getElementById('feedback');
+
+      // Clear previous 'wrong' highlights when clicking again
+      document.querySelectorAll('.wrong').forEach(el => el.classList.remove('wrong'));
+
+      if (isImage) {
+        // Deselect previous image if a different one is clicked
+        if (selectedImageBtn) selectedImageBtn.classList.remove('selected');
+        selectedImageBtn = btn;
+        btn.classList.add('selected');
+      } else {
+        // Deselect previous info box if a different one is clicked
+        if (selectedInfoBtn) selectedInfoBtn.classList.remove('selected');
+        selectedInfoBtn = btn;
+        btn.classList.add('selected');
+      }
+
+      // Check for a match once one of each is selected
+      if (selectedImageBtn && selectedInfoBtn) {
+        const imageMatchValue = selectedImageBtn.parentElement.getAttribute('data-match');
+        const infoMatchValue = selectedInfoBtn.parentElement.getAttribute('data-match');
+
+        if (imageMatchValue === infoMatchValue) {
+          // Correct Match (Bismuth is data-match="1")
+          selectedImageBtn.classList.remove('selected');
+          selectedInfoBtn.classList.remove('selected');
+          
+          selectedImageBtn.classList.add('correct');
+          selectedInfoBtn.classList.add('correct');
+          
+          // Disable matched buttons
+          selectedImageBtn.disabled = true;
+          selectedInfoBtn.disabled = true;
+
+          feedback.textContent = "✅ Correct! Bismuth is a metallic element.";
+          feedback.style.color = "#28a745";
+        } else {
+          // Wrong Match (Benitoite is data-match="2")
+          selectedImageBtn.classList.remove('selected');
+          selectedInfoBtn.classList.remove('selected');
+          
+          selectedImageBtn.classList.add('wrong');
+          selectedInfoBtn.classList.add('wrong');
+
+          feedback.textContent = "❌ Incorrect. Try again!";
+          feedback.style.color = "#dc3545";
+        }
+
+        // Reset selections for the next attempt
+        selectedImageBtn = null;
+        selectedInfoBtn = null;
+      }
+    }
 function restartGame() {
       location.reload();
     }
